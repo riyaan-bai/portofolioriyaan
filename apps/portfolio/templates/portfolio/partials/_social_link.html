@@ -1,0 +1,14 @@
+{% if href %}
+    <a class="social-link{% if compact %} social-compact{% endif %}" href="{{ href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ platform }} (tab baru)">
+        {% include "portfolio/partials/_icon.html" with icon=icon only %}
+        {% if not compact %}
+            <span>{{ platform }}</span>
+            {% include "portfolio/partials/_icon.html" with icon="arrow-up-right" only %}
+        {% endif %}
+    </a>
+{% else %}
+    <span class="social-link social-unavailable">
+        {% include "portfolio/partials/_icon.html" with icon=icon only %}
+        <span>{{ platform }}<span class="sr-only"> (tautan belum tersedia)</span></span>
+    </span>
+{% endif %}

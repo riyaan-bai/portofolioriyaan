@@ -1,0 +1,18 @@
+{% load static tailwind_tags %}
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ profile.name }} | Portofolio{% endblock %}</title>
+    <meta name="description" content="{{ profile.bio }}">
+    <link rel="icon" href="{% static 'portfolio/img/favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'portfolio/css/fonts.css' %}">
+    {% tailwind_css %}
+</head>
+<body class="min-h-screen bg-paper text-ink">
+    <a class="skip-link" href="#main-content">Lewati ke konten</a>
+    {% block content %}{% endblock %}
+    <script type="module" src="{% static 'portfolio/js/main.js' %}"></script>
+</body>
+</html>

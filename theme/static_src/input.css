@@ -1,0 +1,5 @@
+@import "tailwindcss" source(none);
+@import "../../apps/portfolio/static/portfolio/css/input.css";
+
+@source "../../apps/portfolio/templates";
+@source "../../apps/portfolio/static/portfolio";

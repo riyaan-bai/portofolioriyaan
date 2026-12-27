@@ -1,0 +1,29 @@
+{% load static %}
+<article id="experience-{{ experience.id }}" aria-labelledby="experience-heading-{{ experience.id }}" data-carousel-slide>
+    <div class="experience-entry">
+        {% if experience.photo %}
+            <img class="experience-image" src="{% static experience.photo %}" alt="{{ experience.photo_alt }}" width="480" height="300" loading="eager" fetchpriority="low" decoding="async">
+        {% endif %}
+        <div class="experience-content">
+            <h3 id="experience-heading-{{ experience.id }}">{{ experience.title }}</h3>
+            <p>{{ experience.short_desc }}</p>
+            {% if experience.periods or experience.detail or experience.categories or experience.duration %}
+                <button class="experience-toggle" type="button" aria-expanded="false" aria-controls="experience-detail-{{ experience.id }}" data-experience-toggle hidden>
+                    Detail pengalaman<span class="sr-only"> {{ experience.title }}</span>
+                    {% include "portfolio/partials/_icon.html" with icon="chevron-down" only %}
+                </button>
+            {% endif %}
+        </div>
+    </div>
+    {% if experience.periods or experience.detail or experience.categories or experience.duration %}
+        <div class="experience-detail" id="experience-detail-{{ experience.id }}">
+            <div class="experience-detail-clip">
+                {% for period in experience.periods %}
+                    {% include "portfolio/partials/_experience_period.html" with period=period only %}
+                {% empty %}
+                    {% include "portfolio/partials/_experience_period.html" with period=experience only %}
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</article>

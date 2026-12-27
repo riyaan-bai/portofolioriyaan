@@ -1,0 +1,9 @@
+<div class="experience-detail-content">
+    {% if period.duration %}<h4 class="experience-duration">{{ period.duration }}</h4>{% endif %}
+    {% if period.detail %}<p>{{ period.detail }}</p>{% endif %}
+    {% if period.categories %}
+        <ul class="tag-list" aria-label="Kategori keahlian">
+            {% for category in period.categories %}<li>{{ category }}</li>{% endfor %}
+        </ul>
+    {% endif %}
+</div>

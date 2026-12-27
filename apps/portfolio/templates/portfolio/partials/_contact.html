@@ -1,0 +1,13 @@
+<footer id="contact" class="site-footer" aria-labelledby="contact-title">
+    <div class="page-width">
+        <div class="contact-layout">
+            <h2 id="contact-title" class="section-title">Contact</h2>
+            <ul class="contact-links" aria-label="Profil sosial">
+                <li>{% include "portfolio/partials/_social_link.html" with platform="LinkedIn" icon="linkedin" href=profile.social_links.linkedin only %}</li>
+                <li>{% include "portfolio/partials/_social_link.html" with platform="GitHub" icon="github" href=profile.social_links.github only %}</li>
+                <li>{% include "portfolio/partials/_social_link.html" with platform="Instagram" icon="instagram" href=profile.social_links.instagram only %}</li>
+            </ul>
+        </div>
+        <p class="copyright">&copy; {{ year }} {{ profile.name }}. All rights reserved.</p>
+    </div>
+</footer>

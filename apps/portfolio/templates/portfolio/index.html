@@ -1,0 +1,11 @@
+{% extends "portfolio/base.html" %}
+
+{% block content %}
+{% include "portfolio/partials/_navbar.html" %}
+<main id="main-content" tabindex="-1">
+    {% include "portfolio/partials/_hero.html" %}
+    {% include "portfolio/partials/_experience.html" %}
+    {% include "portfolio/partials/_projects.html" %}
+</main>
+{% include "portfolio/partials/_contact.html" %}
+{% endblock %}

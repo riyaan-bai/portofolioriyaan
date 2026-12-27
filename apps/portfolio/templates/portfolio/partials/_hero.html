@@ -1,0 +1,26 @@
+{% load static %}
+<section class="hero page-width" aria-labelledby="profile-title">
+    <div>
+        <p class="profile-focus">{{ profile.focus }}</p>
+        <h1 id="profile-title" class="hero-title">{{ profile.name }}</h1>
+        <p class="hero-bio">{{ profile.bio }}</p>
+        <div class="flex flex-wrap items-center gap-3">
+            <a class="action action-primary" href="#projects">
+                Lihat proyek {% include "portfolio/partials/_icon.html" with icon="arrow-down" only %}
+            </a>
+            {% if profile.social_links.linkedin %}
+                {% include "portfolio/partials/_social_link.html" with platform="LinkedIn" icon="linkedin" href=profile.social_links.linkedin compact=True only %}
+            {% endif %}
+            {% if profile.social_links.github %}
+                {% include "portfolio/partials/_social_link.html" with platform="GitHub" icon="github" href=profile.social_links.github compact=True only %}
+            {% endif %}
+        </div>
+    </div>
+    <div class="profile-frame"{% if not profile.photo %} aria-hidden="true"{% endif %}>
+        {% if profile.photo %}
+            <img class="profile-photo" src="{% static profile.photo %}" alt="{{ profile.photo_alt }}" fetchpriority="high">
+        {% else %}
+            <div class="profile-monogram">{{ profile.initials }}</div>
+        {% endif %}
+    </div>
+</section>

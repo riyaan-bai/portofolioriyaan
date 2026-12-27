@@ -1,0 +1,38 @@
+{% load static %}
+<section id="experience" class="experience-section section-space" aria-labelledby="experience-title">
+    <div class="page-width experience-layout">
+        <h2 id="experience-title" class="section-title experience-title">My Experience</h2>
+        <div class="experience-carousel" data-experience-carousel>
+            {% if experiences|length > 1 %}
+                <div class="experience-controls" data-carousel-controls hidden>
+                    <button class="carousel-control carousel-rotation" type="button" data-carousel-rotation>
+                        {% include "portfolio/partials/_icon.html" with icon="pause" only %}
+                        {% include "portfolio/partials/_icon.html" with icon="play" only %}
+                        <span data-rotation-label>Jeda otomatis</span>
+                    </button>
+                    <div class="carousel-navigation" role="group" aria-label="Navigasi pengalaman" data-carousel-navigation>
+                        <button class="carousel-control carousel-arrow" type="button" aria-label="Pengalaman sebelumnya" data-carousel-previous>
+                            {% include "portfolio/partials/_icon.html" with icon="arrow-left" only %}
+                        </button>
+                        <div class="carousel-dots" role="group" aria-label="Pilih pengalaman">
+                            {% for experience in experiences %}
+                                <button class="carousel-dot" type="button" aria-label="Tampilkan {{ experience.title }}" aria-controls="experience-{{ experience.id }}" data-carousel-dot></button>
+                            {% endfor %}
+                        </div>
+                        <button class="carousel-control carousel-arrow" type="button" aria-label="Pengalaman berikutnya" data-carousel-next>
+                            {% include "portfolio/partials/_icon.html" with icon="arrow-right" only %}
+                        </button>
+                    </div>
+                </div>
+            {% endif %}
+            <div class="experience-list" data-carousel-track>
+                {% for experience in experiences %}
+                    {% include "portfolio/partials/_experience_entry.html" with experience=experience only %}
+                {% empty %}
+                    <p>Pengalaman akan ditambahkan di sini.</p>
+                {% endfor %}
+            </div>
+            <p class="sr-only" role="status" data-carousel-status></p>
+        </div>
+    </div>
+</section>
